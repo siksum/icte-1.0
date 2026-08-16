@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ict-express:incident-dataset:1.0",
+  "title": "ICT Express Incident Dataset Release Schema",
+  "description": "Incident-level release schema governed by CB-ICTE-01 and AN-LOSS-01.",
+  "schema_version": "1.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "incident_id",
+      "occurrence_date_original",
+      "working_occurrence_date",
+      "date_basis",
+      "protocol_name_original",
+      "working_protocol_name",
+      "defi_category",
+      "chains",
+      "root_cause_labels",
+      "candidate_found",
+      "security_incident_confirmed",
+      "confirmation_status",
+      "analysis_eligibility",
+      "eligibility_reason",
+      "source_records",
+      "loss_raw_reported_usd",
+      "loss_comparable_usd",
+      "loss_metric_type",
+      "loss_metric_status",
+      "loss_metric_accepted",
+      "loss_source_evidence_ids",
+      "decision_note",
+      "codebook_version"
+    ],
+    "properties": {
+      "incident_id": {"type": "string", "pattern": "^ICTE-[0-9]{4}$"},
+      "occurrence_date_original": {"type": ["string", "null"], "format": "date"},
+      "working_occurrence_date": {"type": ["string", "null"], "format": "date"},
+      "date_basis": {
+        "enum": ["initiating_attack_tx_utc", "incident_primary_utc", "author_snapshot_unverified", "pending"]
+      },
+      "protocol_name_original": {"type": "string", "minLength": 1},
+      "working_protocol_name": {"type": "string", "minLength": 1},
+      "defi_category": {
+        "enum": ["DAO", "DEX", "DEX Aggregator", "DeFi Aggregator / Bridge", "Gaming", "Infrastructure", "Insurance", "Lending", "NFT", "Oracle", "Other", "Perpetual/Derivatives", "Stablecoin", "Staking", "Token", "Yield Aggregator"]
+      },
+      "chains": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "uniqueItems": true,
+        "minItems": 1
+      },
+      "root_cause_labels": {
+        "type": "array",
+        "items": {
+          "enum": ["Access Control", "Arbitrary External Call", "Arithmetic Error", "Business Logic Flaw", "Coding Mistake", "Composability Issue", "Governance Attack", "Input Validation", "Misconfiguration", "Price Manipulation", "Reentrancy", "Weak Randomness"]
+        },
+        "uniqueItems": true,
+        "minItems": 1
+      },
+      "candidate_found": {"type": "boolean"},
+      "security_incident_confirmed": {"type": ["boolean", "null"]},
+      "confirmation_status": {
+        "enum": ["confirmed_security_exploit", "pending_confirmation", "unsupported", "confirmed_non_exploit"]
+      },
+      "analysis_eligibility": {
+        "enum": ["eligible_frequency", "eligible_frequency_and_loss", "excluded", "pending_author_decision", "pending_evidence"]
+      },
+      "eligibility_reason": {"type": "string"},
+      "source_records": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_group", "source_role", "record_id", "url", "membership_status"],
+          "properties": {
+            "source_group": {"enum": ["DeFiHackLabs", "REKT", "ChainLight", "X", "official", "on_chain", "literature", "other"]},
+            "source_role": {"enum": ["official", "on_chain", "technical", "primary_social", "secondary_database", "discovery_only"]},
+            "record_id": {"type": "string"},
+            "url": {"type": "string"},
+            "membership_status": {"enum": ["accepted_identity", "candidate_only", "rejected"]}
+          }
+        }
+      },
+      "attack_transaction_hashes": {
+        "type": "array",
+        "items": {"type": "string", "pattern": "^0x[0-9A-Fa-f]{64}$"},
+        "uniqueItems": true
+      },
+      "loss_raw_reported_usd": {"type": ["number", "null"], "minimum": 0},
+      "loss_comparable_usd": {"type": ["number", "null"], "minimum": 0},
+      "loss_metric_type": {
+        "enum": ["direct_net_loss_usd", "direct_gross_loss_usd", "attacker_profit_usd", "native_token_amount", "market_cap_effect", "depeg_effect", "tvl_effect", "operational_loss", "secondary_reported_loss_unspecified", "untyped_reported_usd", "not_available"]
+      },
+      "loss_metric_status": {
+        "enum": ["accepted", "excluded_noncomparable", "excluded_recovered", "pending_scope", "pending_source", "pending_valuation", "not_reported", "not_applicable"]
+      },
+      "loss_metric_accepted": {"type": "boolean"},
+      "loss_source_evidence_ids": {
+        "type": "array",
+        "items": {"type": "string", "pattern": "^EV-[0-9]{4}$"},
+        "uniqueItems": true
+      },
+      "loss_native_amount": {"type": ["number", "null"], "minimum": 0},
+      "loss_native_unit": {"type": ["string", "null"]},
+      "loss_valuation_timestamp_utc": {"type": ["string", "null"], "format": "date-time"},
+      "recovery_amount_usd": {"type": ["number", "null"], "minimum": 0},
+      "recovery_as_of_date": {"type": ["string", "null"], "format": "date"},
+      "decision_note": {"type": "string"},
+      "codebook_version": {"const": "1.0"}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"loss_metric_accepted": {"const": true}}},
+        "then": {
+          "properties": {
+            "loss_metric_status": {"const": "accepted"},
+            "loss_comparable_usd": {"type": "number"}
+          },
+          "required": ["loss_comparable_usd"]
+        }
+      },
+      {
+        "if": {"properties": {"confirmation_status": {"const": "confirmed_security_exploit"}}},
+        "then": {"properties": {"security_incident_confirmed": {"const": true}}}
+      }
+    ]
+  }
+}

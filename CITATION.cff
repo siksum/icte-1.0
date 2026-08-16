@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use ICTE-1.0, please cite the frozen v1.0 GitHub release and the associated ICT Express article."
+title: "ICT Express Incident Dataset (ICTE-1.0)"
+type: dataset
+version: "1.0"
+repository-code: "https://github.com/siksum/icte-1.0"
+url: "https://github.com/siksum/icte-1.0/releases/tag/v1.0"
+authors:
+  - family-names: Kim
+    given-names: Namryeong
+  - family-names: Kim
+    given-names: Seo-Yi
+  - family-names: Im
+    given-names: Nara
+  - family-names: Park
+    given-names: So-Hyun
+  - family-names: Lee
+    given-names: Il-Gu
+license: CC-BY-4.0
+keywords:
+  - DeFi
+  - security incidents
+  - vulnerability taxonomy
+  - AI agents
+  - reproducibility
+abstract: >-
+  Versioned audit data and a confirmed-exploit subset supporting the ICT Express
+  manuscript "When LLM Agents Act On-Chain: A Systematic Cross-Layer Security
+  Analysis across Reasoning, Identity, and Execution." The archive preserves
+  740 audit rows and identifies 502 confirmed security exploits. It also
+  documents single-annotator and source-coverage limitations.

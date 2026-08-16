@@ -1,0 +1,201 @@
+{
+  "analysis_id": "AN-FREEZE-02",
+  "release_id": "ICTE-1.0",
+  "status": "frozen_manuscript_support_release",
+  "audit_dataset": {
+    "rows": 740,
+    "unique_incident_ids": 740,
+    "candidate_found": 737,
+    "confirmation_counts": {
+      "confirmed_non_exploit": 3,
+      "confirmed_security_exploit": 502,
+      "pending_confirmation": 233,
+      "unsupported": 2
+    },
+    "eligibility_counts": {
+      "eligible_frequency": 497,
+      "eligible_frequency_and_loss": 5,
+      "excluded": 5,
+      "pending_evidence": 233
+    },
+    "loss_metric_status_counts": {
+      "accepted": 5,
+      "excluded_noncomparable": 3,
+      "excluded_recovered": 2,
+      "pending_scope": 497,
+      "pending_source": 114,
+      "pending_valuation": 119
+    }
+  },
+  "primary_confirmed_corpus": {
+    "rows": 502,
+    "single_cause_rows": 472,
+    "compound_cause_rows": 30,
+    "root_cause_single_only": {
+      "Price Manipulation": 134,
+      "Business Logic Flaw": 114,
+      "Access Control": 73,
+      "Input Validation": 47,
+      "Reentrancy": 40,
+      "Arithmetic Error": 28,
+      "Arbitrary External Call": 13,
+      "Misconfiguration": 13,
+      "Coding Mistake": 4,
+      "Weak Randomness": 3,
+      "Governance Attack": 2,
+      "Composability Issue": 1
+    },
+    "root_cause_unordered_union": {
+      "Price Manipulation": 155,
+      "Business Logic Flaw": 124,
+      "Access Control": 81,
+      "Input Validation": 55,
+      "Reentrancy": 46,
+      "Arithmetic Error": 32,
+      "Arbitrary External Call": 15,
+      "Misconfiguration": 13,
+      "Coding Mistake": 5,
+      "Weak Randomness": 3,
+      "Governance Attack": 2,
+      "Composability Issue": 1
+    },
+    "category_counts": {
+      "Token": 163,
+      "Lending": 77,
+      "DEX": 68,
+      "Yield Aggregator": 47,
+      "Other": 33,
+      "NFT": 26,
+      "Staking": 23,
+      "Gaming": 17,
+      "DeFi Aggregator / Bridge": 16,
+      "DAO": 10,
+      "DEX Aggregator": 8,
+      "Perpetual/Derivatives": 6,
+      "Stablecoin": 6,
+      "Infrastructure": 1,
+      "Oracle": 1
+    },
+    "chain_membership_counts": {
+      "BSC": 230,
+      "Ethereum": 208,
+      "Arbitrum": 39,
+      "Base": 18,
+      "Polygon": 15,
+      "Optimism": 14,
+      "Avalanche": 10,
+      "Blast": 3,
+      "Linea": 1
+    },
+    "cross_chain_rows": 22,
+    "date_basis_counts": {
+      "author_snapshot_unverified": 477,
+      "incident_primary_utc": 5,
+      "initiating_attack_tx_utc": 20
+    },
+    "primary_failure_modes_single_cause": {
+      "denominator": 472,
+      "modes": {
+        "FM-1": {
+          "count": 284,
+          "percent": 60.2
+        },
+        "FM-2": {
+          "count": 135,
+          "percent": 28.6
+        },
+        "FM-3": {
+          "count": 101,
+          "percent": 21.4
+        },
+        "FM-4": {
+          "count": 175,
+          "percent": 37.1
+        }
+      }
+    },
+    "sensitivity_failure_modes_unordered_union": {
+      "denominator": 502,
+      "modes": {
+        "FM-1": {
+          "count": 308,
+          "percent": 61.4
+        },
+        "FM-2": {
+          "count": 149,
+          "percent": 29.7
+        },
+        "FM-3": {
+          "count": 111,
+          "percent": 22.1
+        },
+        "FM-4": {
+          "count": 199,
+          "percent": 39.6
+        }
+      }
+    },
+    "frequency_only_six_cause_ranking": [
+      {
+        "rank": 1,
+        "root_cause": "Price Manipulation",
+        "count": 134,
+        "percent_single_cause": 28.4,
+        "frequency_min_max": 1.0
+      },
+      {
+        "rank": 2,
+        "root_cause": "Business Logic Flaw",
+        "count": 114,
+        "percent_single_cause": 24.2,
+        "frequency_min_max": 0.811
+      },
+      {
+        "rank": 3,
+        "root_cause": "Access Control",
+        "count": 73,
+        "percent_single_cause": 15.5,
+        "frequency_min_max": 0.425
+      },
+      {
+        "rank": 4,
+        "root_cause": "Input Validation",
+        "count": 47,
+        "percent_single_cause": 10.0,
+        "frequency_min_max": 0.179
+      },
+      {
+        "rank": 5,
+        "root_cause": "Reentrancy",
+        "count": 40,
+        "percent_single_cause": 8.5,
+        "frequency_min_max": 0.113
+      },
+      {
+        "rank": 6,
+        "root_cause": "Arithmetic Error",
+        "count": 28,
+        "percent_single_cause": 5.9,
+        "frequency_min_max": 0.0
+      }
+    ],
+    "accepted_comparable_loss": {
+      "rows": 5,
+      "coverage_percent": 0.996,
+      "total_usd_not_used_as_full_corpus_result": 308632196,
+      "median_usd_not_used_as_full_corpus_result": 77000000,
+      "incident_ids": [
+        "ICTE-0101",
+        "ICTE-0149",
+        "ICTE-0213",
+        "ICTE-0272",
+        "ICTE-0707"
+      ]
+    }
+  },
+  "approved_boundaries": {
+    "AD-10": "confirmed security exploits are the primary corpus; operational-loss-only rows are retained but excluded",
+    "AD-12": "full-corpus loss and impact rankings are not manuscript results",
+    "AD-13": "annual trends are not manuscript results until date normalization is adequate"
+  }
+}
